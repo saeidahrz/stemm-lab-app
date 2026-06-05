@@ -1,40 +1,91 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
 import { router } from 'expo-router';
 
 export default function ActivitySelectionScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Choose an Activity</Text>
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      <Text style={styles.title}>Choose a Challenge</Text>
+      <Text style={styles.subtitle}>
+        Select a STEMM activity and start collecting real-world results.
+      </Text>
 
-      <TouchableOpacity style={styles.card} onPress={() => router.push('/results')}>
-        <Text style={styles.cardTitle}>Reaction Board Challenge</Text>
-        <Text style={styles.cardText}>Test reaction time and coordination.</Text>
+      <TouchableOpacity style={styles.featureCard} onPress={() => router.push('/reaction')}>
+        <Text style={styles.icon}>⚡</Text>
+        <Text style={styles.cardTitle}>Reaction Board</Text>
+        <Text style={styles.cardText}>
+          Test reaction speed and coordination using a timed challenge.
+        </Text>
+        <Text style={styles.tag}>Neuroscience • Timing</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.card} onPress={() => router.push('/results')}>
-        <Text style={styles.cardTitle}>Earthquake Structure Challenge</Text>
-        <Text style={styles.cardText}>Use motion sensors to test vibration stability.</Text>
+      <TouchableOpacity style={styles.featureCard} onPress={() => router.push('/earthquake')}>
+        <Text style={styles.icon}>🏗️</Text>
+        <Text style={styles.cardTitle}>Earthquake Structure</Text>
+        <Text style={styles.cardText}>
+          Measure vibration and stability in an engineering challenge.
+        </Text>
+        <Text style={styles.tag}>Engineering • Sensors</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.card} onPress={() => router.push('/results')}>
-        <Text style={styles.cardTitle}>Sound Pollution Hunter</Text>
-        <Text style={styles.cardText}>Use sound and location data to compare noise levels.</Text>
+      <TouchableOpacity style={styles.featureCard} onPress={() => router.push('/soundhunter')}>
+        <Text style={styles.icon}>🔊</Text>
+        <Text style={styles.cardTitle}>Sound Hunter</Text>
+        <Text style={styles.cardText}>
+          Record sound observations and tag them with GPS location data.
+        </Text>
+        <Text style={styles.tag}>Environment • GPS</Text>
       </TouchableOpacity>
-    </View>
+
+      <View style={{ height: 30 }} />
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, backgroundColor: '#F5F7FA' },
-  title: { fontSize: 28, fontWeight: 'bold', marginTop: 40, marginBottom: 20, color: '#1E293B' },
-  card: {
-    backgroundColor: 'white',
-    padding: 18,
-    borderRadius: 14,
-    marginVertical: 8,
-    elevation: 3,
+  container: {
+    flex: 1,
+    backgroundColor: '#0F172A',
+    padding: 24,
   },
-  cardTitle: { fontSize: 18, fontWeight: 'bold', color: '#2563EB' },
-  cardText: { fontSize: 14, color: '#64748B', marginTop: 6 },
+  title: {
+    fontSize: 34,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginTop: 42,
+  },
+  subtitle: {
+    fontSize: 15,
+    color: '#CBD5E1',
+    marginTop: 8,
+    marginBottom: 24,
+  },
+  featureCard: {
+    backgroundColor: '#1E293B',
+    padding: 20,
+    borderRadius: 24,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#334155',
+  },
+  icon: {
+    fontSize: 34,
+    marginBottom: 10,
+  },
+  cardTitle: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+  cardText: {
+    color: '#CBD5E1',
+    marginTop: 8,
+    lineHeight: 20,
+  },
+  tag: {
+    marginTop: 14,
+    color: '#14B8A6',
+    fontWeight: 'bold',
+    fontSize: 13,
+  },
 });

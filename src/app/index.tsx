@@ -1,3 +1,3 @@
-import DashboardScreen from '../../screens/DashboardScreen';
+import LoginScreen from '../../screens/LoginScreen';
 
-export default DashboardScreen;
+export default LoginScreen;
